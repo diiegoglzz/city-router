@@ -8,6 +8,7 @@ __pycache__/
 data/*.graphml
 data/*.pkl
 data/*.png
+data/*.html
 /cache
 
 # IDEs
