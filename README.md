@@ -2,21 +2,27 @@
 
 Calculador de rutas más cortas sobre la red vial real de Mieres (Asturias), usando datos de OpenStreetMap.
 
-## Objetivo
+## Qué hace
 
-Implementar Dijkstra desde cero sobre un grafo dirigido y multigrafo (intersecciones = nodos, calles = aristas) y visualizar la ruta resultante.
+- Descarga la red vial de Mieres desde OpenStreetMap (633 nodos, 1331 aristas).
+- Modela intersecciones como nodos y calles como aristas de un grafo dirigido y multigrafo.
+- Implementa Dijkstra desde cero (sin usar NetworkX para el cálculo).
+- Valida el resultado contra NetworkX en 10 pares aleatorios de nodos.
+- Dibuja la ruta más corta sobre el mapa.
 
 ## Stack
 
-- Python 3.11+
+- Python 3.13
 - OSMnx (descarga y modelado del grafo)
 - NetworkX (solo para validación)
-- Matplotlib / Leaflet (visualización, pendiente)
-
-## Estado
-
-En desarrollo — fase inicial: descarga y exploración del grafo.
+- Matplotlib (visualización)
 
 ## Cómo ejecutarlo
 
-(por completar)
+```bash
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python scripts\download_graph.py
+python src\dijkstra.py
+python src\visualize.py
