@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Rutas Mieres</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body { margin: 0; font-family: sans-serif; }
+        #map { height: 100vh; width: 100%; }
+        #info {
+            position: absolute; top: 10px; right: 10px; z-index: 1000;
+            background: white; padding: 10px; border-radius: 6px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+        button { margin-top: 6px; }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+    <div id="info">
+        <div id="estado">Haz clic para elegir origen</div>
+        <button onclick="limpiar()">Limpiar</button>
+    </div>
+
+    <script>
+        var map = L.map('map').setView([43.25, -5.77], 14);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap'
+        }).addTo(map);
+
+        var origen = null;
+        var destino = null;
+        var marcadores = [];
+        var linea = null;
+
+        map.on('click', function(e) {
+            var lat = e.latlng.lat;
+            var lon = e.latlng.lng;
+
+            if (origen === null) {
+                origen = [lat, lon];
+                marcadores.push(L.marker([lat, lon]).addTo(map).bindPopup('Origen'));
+                document.getElementById('estado').innerText = 'Haz clic para elegir destino';
+            } else if (destino === null) {
+                destino = [lat, lon];
+                marcadores.push(L.marker([lat, lon]).addTo(map).bindPopup('Destino'));
+                document.getElementById('estado').innerText = 'Calculando...';
+                calcularRuta();
+            }
+        });
+
+        function calcularRuta() {
+            fetch('/ruta', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({origen: origen, destino: destino})
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) {
+                    document.getElementById('estado').innerText = 'Error: ' + data.error;
+                    return;
+                }
+                if (linea) map.removeLayer(linea);
+                linea = L.polyline(data.camino, {color: 'red', weight: 4}).addTo(map);
+                var dist = data.distancia;
+                var texto = dist >= 1000 ? (dist/1000).toFixed(2) + ' km' : dist.toFixed(0) + ' m';
+                document.getElementById('estado').innerText = 'Distancia: ' + texto;
+            })
+            .catch(err => {
+                document.getElementById('estado').innerText = 'Error de conexión';
+                console.error(err);
+            });
+        }
+
+        function limpiar() {
+            origen = null;
+            destino = null;
+            marcadores.forEach(m => map.removeLayer(m));
+            marcadores = [];
+            if (linea) { map.removeLayer(linea); linea = null; }
+            document.getElementById('estado').innerText = 'Haz clic para elegir origen';
+        }
+    </script>
+</body>
+</html>     
