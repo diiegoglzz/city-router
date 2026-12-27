@@ -59,5 +59,7 @@ abrir http://localhost:5000 en el navegador
 - src/dijkstra.py — implementación de Dijkstra + validación
 - src/route.py — búsqueda de nodos por coordenadas (nearest_nodes)
 - src/visualize.py — visualización estática con Matplotlib
+```
+
 
 ![Captura de la app](docs/screenshot.png)
