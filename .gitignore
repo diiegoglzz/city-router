@@ -10,6 +10,8 @@ data/*.pkl
 data/*.png
 data/*.html
 /cache
+/docs
+
 
 # IDEs
 .vscode/
