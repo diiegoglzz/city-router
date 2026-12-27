@@ -42,7 +42,8 @@ python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python scripts\download_graph.py
-python app.py```
+python app.py
+```
 abrir http://localhost:5000 en el navegador
 
 ## Scripts auxiliares
